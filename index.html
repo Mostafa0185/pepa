@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى بيبا ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffe4ee 55%, #fff9fb 100%);
+      color: #4a2335;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(236, 72, 153, 0.22);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #fbcfe8;
+      border-radius: 26px;
+      box-shadow: 0 18px 45px rgba(219, 39, 119, 0.12);
+      padding: 28px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fce7f3;
+      color: #be185d;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #9d174d;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #6b3a50;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input[type="password"] {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #f472b6;
+      background: #fff;
+      font-size: 16px;
+      color: #4a2335;
+      outline: none;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    input[type="password"]:focus {
+      border-color: #db2777;
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.15);
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #db2777, #be185d);
+    }
+
+    .btn-secondary {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .btn-secondary:hover {
+      background: #fbcfe8;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #be123c;
+      font-size: 14px;
+      min-height: 22px;
+      margin-top: 6px;
+      font-weight: bold;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #9d174d;
+      background: #fdf2f8;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border-right: 3px solid #f472b6;
+    }
+
+    #letter-section {
+      display: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .counter {
+      font-size: 14px;
+      font-weight: bold;
+      color: #be185d;
+      background: #fdf2f8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #fbcfe8;
+    }
+
+    .music-btn {
+      background: #fff0f6;
+      color: #be185d;
+      border: 1px solid #f9a8d4;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: #fff9fc;
+      border: 1px solid #fbcfe8;
+      border-radius: 20px;
+      padding: 24px 20px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeCard 0.35s ease;
+    }
+
+    @keyframes fadeCard {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-title {
+      font-size: 18px;
+      color: #be185d;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+    .card-text {
+      font-size: 17px;
+      line-height: 2;
+      color: #3b1929;
+      white-space: pre-line;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fbcfe8;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #db2777;
+    }
+
+    .audio-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #831843;
+      text-align: center;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="container">
+    <div id="lock-section">
+      <div class="badge">💖 هدية خاصة لـ بيبا</div>
+      <h1>أهلاً يا بيبا ✨</h1>
+      <p class="subtitle">
+        الموقع ده معمول مخصوص عشانك وفيه كلام كتير من القلب. اكتبي الباسورد عشان تفتحي الصفحة وتبدأي تقرأي براحتك.
+      </p>
+
+      <div class="input-group">
+        <input type="password" id="passInput" placeholder="اكتبي الباسورد هنا" autocomplete="off" />
+        <button class="btn-primary" id="unlockBtn">افتحي</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="hint-box">تلميح الباسورد: تاريخ مميز بينكم (12/12)</div>
+    </div>
+
+    <div id="letter-section">
+      <div class="top-bar">
+        <span class="counter" id="pageCounter">الجزء 1 من 8</span>
+        <button class="music-btn" id="musicToggle">⏸️ إيقاف الأغنية: كلمة</button>
+      </div>
+
+      <div class="card" id="cardBox">
+        <div class="card-title" id="cardTitle"></div>
+        <div class="card-text" id="cardText"></div>
+      </div>
+
+      <div class="dots" id="dotsBox"></div>
+
+      <div class="nav-bar">
+        <button class="btn-secondary" id="prevBtn">← السابق</button>
+        <button class="btn-primary" id="nextBtn">التالي →</button>
+      </div>
+
+      <div class="audio-note">
+        لو الأغنية مش شغالة، تأكدي إن ملف <b>kalema.mp3</b> موجود في نفس الفولدر جنب ملف الموقع.
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="kalema.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const PASSCODE = "12/12";
+
+    const pages = [
+      {
+        title: "البداية لـ بيبا 🌸",
+        text: "مش عارفة أبدأ كلامي إزاي، ولا حتى عارفة أرتب كل اللي جوايا في كلام، بس كل اللي أعرفه إني مش عايزة اليوم ده يعدي من غير ما أكتبلك حاجة تفضلي محتفظة بيها، حاجة لما ترجعي تقربيها بعد فترة تبتسمي وتفتكري إن كان في حد بيتمنالك كل الخير من قلبه."
+      },
+      {
+        title: "سنتين من الذكريات ✨",
+        text: "عارفة إن بقالنا سنتين من ساعة ما عرفنا بعض؟ سنتين! مش مصدقة إن الوقت عدى بالسرعة دي، وإن البنت اللي عرفتها من سنتين بقى ليا معاها ذكريات ومواقف وحكايات. يمكن وقتها مكنّاش متخيلين إننا هنكون جزء من فترة في حياة بعض، بس أهو الأيام عدت وسابتلنا حاجات حلوة نفتكرها."
+      },
+      {
+        title: "مكانتك الحقيقية في قلبي 💕",
+        text: "عارفة إن ممكن نكون مش بنتكلم كل يوم، وممكن الأيام تشغل كل واحدة فينا عن التانية، وممكن تعدي أيام من غير ما نعرف أخبار بعض، بس صدقيني ده مش معناه إن الناس اللي عرفناهم وفاتوا في حياتنا ملهّمش مكانة. في ناس حتى لو الكلام بينا قل، بتفضل ليهم معزة وذكرى حلوة، وأنتِ من الناس دي بالنسبالي."
+      },
+      {
+        title: "سعيدة إني عرفتك يا بيبا 🌷",
+        text: "أنا مش عايزة أقولك إنك أحسن صاحبة في الدنيا أو أقولك كلام كبير لمجرد إنه عيد ميلادك، أنا بس عايزة أقولك إني سعيدة إني عرفتك، وسعيدة إن في يوم من الأيام طرقنا اتقابلت، وإن كان لينا سنتين فيهم ذكريات ومواقف وضحك وحاجات كتير يمكن مش كلها فاكرينها، بس أكيد كل واحدة فينا شايلة منها حاجة حلوة."
+      },
+      {
+        title: "إنتِ تستاهلي كل الحلو 🤍",
+        text: "ونفسي تعرفي إنك تستاهلي حاجات حلوة كتير أوي، أكتر مما تتخيلي كمان. تستاهلي حد يسمعك لما تكوني محتاجة تتكلمي، وحد يلاحظ زعلك حتى لو حاولتي تخبيه، وحد يفرح لفرحتك من غير ما تستني منه حاجة، وتستاهلي إنك تكوني محاطة بناس وجودهم في حياتك يطمنك مش يتعبك."
+      },
+      {
+        title: "أمنياتي ليكي في السنة الجديدة 🌟",
+        text: "ونفسي أشوفك بتضحكي من قلبك، وبتحكي عن أحلامك وهي بتتحقق واحدة ورا التانية، ونفسي كل مرة تدعي فيها بحاجة ربنا يرزقك بيها بطريقة أحلى بكتير من اللي كنتِ متخيلاها. وعايزة أقولك حاجة، متزعليش من نفسك لو في يوم حسيتي إنك مش كفاية، أو إنك متأخرة عن اللي حواليكي، أو إن حاجات كتير مش ماشية زي ما كنتِ مخططة. إنتِ مش مطالبة تكوني قوية طول الوقت، ومش لازم كل حاجة تكون تمام عشان تستحقي تكوني مبسوطة. خدي وقتك في كل حاجة، افرحي بنجاحاتك حتى لو صغيرة، ومتستقليش بأي خطوة بتعمليها عشان توصلي للي نفسك فيه."
+      },
+      {
+        title: "راحة البال والفرحة ليكي 🎀",
+        text: "يارب السنة الجديدة من عمرك تكون مختلفة، يارب تكون سنة فيها عوض عن كل حاجة وحشتك، وفرحة عن كل مرة استنيتي فيها حاجة ومجتش، وراحة عن كل فترة شيلتي فيها هموم كتير. يارب متشوفيش فيها غير الخير، ومتضطريش تخبي زعلك ورا ضحكتك، ويارب تلاقي دايماً سبب يخليكي تقولي إن الحياة لسه فيها حاجات تستاهل نفرح عشانها. وعايزة أقولك إني بتمنى ليكي حاجات يمكن إنتِ نفسك مش عارفة إنك محتاجاها، بتمنى ليكي راحة البال، والرضا، والطمأنينة، وإنك تنامي من غير ما يكون في حاجة مضايقاكي، وتصحى تلاقي يومك أخف وأحلى. بتمنى ليكي ناس صادقة، وقلوب طيبة، وأيام متكونش مضطرة فيها تشرحي لحد إنتِ زعلانة ليه عشان يحس بيكي. ومهما الأيام أخذتنا، ومهما كل واحدة فينا دخلت في تفاصيل جديدة في حياتها، أتمنى نفضل نفتكر بعض بالخير، ونفتكر إن كان في فترة حلوة جمعتنا، وإننا كنا جزء من ذكريات بعض. ونفسي كمان نعمل ذكريات أكتر، ونفضل كل ما نفتكر موقف قديم نضحك كأننا لسه عايشينه."
+      },
+      {
+        title: "كلمة أخيرة من القلب ❤️",
+        text: "يمكن مش بعرف أقول الكلام ده في العادي، ويمكن مش كل مرة بعرف أوضح للناس اللي حواليا هما غاليين عندي قد إيه، بس حبيت أستغل يومك وأقولك إن وجودك في الفترة دي من حياتي كان حاجة حلوة، وإن معرفتك بالنسبالي مش حاجة عادية. ولو في يوم قابلتك نفسك بتفكري إن محدش واخد باله منك أو إن وجودك مش فارق، افتكري إنك أكيد سبتي أثر حلو في حياة ناس كتير، حتى لو مش كلهم بيعرفوا يعبروا عن ده. وأتمنى أكون واحدة من الناس اللي لما تفتكريهم تفتكري معاهم حاجة حلوة وتبتسمي. عارفة إني طولت عليكي، بس والله لسه عندي كلام كتير، ويمكن مهما كتبت مش هعرف أوصل كل اللي عايزة أقوله. بس أهم حاجة عندي إنك تعرفي إني بتمنالك الخير بجد، مش لمجرد إن النهارده عيد ميلادك، لكن في كل يوم وفي كل خطوة جديدة في حياتك. وشكراً على السنين اللي فاتوا، على كل موقف حلو، وكل ضحكة، وكل ذكرى حتى لو كانت بسيطة. وشكراً إنك كنتِ جزء من مرحلة من عمري هفضل فاكرة منها حاجات كتير حلوة.\n\nكل سنة وأنتِ طيبة يا حبيبتي، وكل سنة وأنتِ أقرب لكل حاجة بتحلمي بيها، وكل سنة وقلبك أخف وأسعد، وربنا يرزقك فرحة كبيرة تنسيكي أي زعل فات، ويكتبلك أيام أحلى من كل اللي فات. ويا رب لما تيجي تقربي الرسالة دي في عيد ميلادك اللي جاي، تكوني حققتي حاجات كتير من اللي نفسك فيها، وتكوني في مكان أحسن، وحياتك مليانة بالناس والحاجات اللي بتحبيها.\n\nوأخيراً، عايزاكي تفضلي فاكرة إنك تستاهلي كل الحب والخير والفرحة اللي في الدنيا، وإن مفيش حاجة أحلى من إن الواحد يشوف الناس اللي عرفهم وبيحب لهم الخير وهما مبسوطين وناجحين. بحبك الخير من كل قلبي، وربنا يخلي أيامك كلها أعياد وفرحة، وعقبال مليون سنة يا رب، وتفضلي دايماً بخير وسعادة."
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockSection = document.getElementById("lock-section");
+    const letterSection = document.getElementById("letter-section");
+
+    const pageCounter = document.getElementById("pageCounter");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardText = document.getElementById("cardText");
+    const cardBox = document.getElementById("cardBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsBox = document.getElementById("dotsBox");
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    function createHearts() {
+      const heartsBg = document.getElementById("heartsBg");
+      const symbols = ["💗", "💖", "🌸", "💕", "✨"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "heart";
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = Math.random() * 100 + "%";
+        span.style.fontSize = (14 + Math.random() * 14) + "px";
+        span.style.animationDuration = (7 + Math.random() * 7) + "s";
+        span.style.animationDelay = (Math.random() * 6) + "s";
+        heartsBg.appendChild(span);
+      }
+    }
+
+    function renderDots() {
+      dotsBox.innerHTML = "";
+      pages.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (idx === currentIndex ? " active" : "");
+        dotsBox.appendChild(dot);
+      });
+    }
+
+    function renderPage(index) {
+      const item = pages[index];
+      cardBox.style.animation = "none";
+      void cardBox.offsetWidth;
+      cardBox.style.animation = "fadeCard 0.35s ease";
+
+      cardTitle.textContent = item.title;
+      cardText.textContent = item.text;
+      pageCounter.textContent = `الجزء ${index + 1} من ${pages.length}`;
+
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === pages.length - 1 ? "البداية من تاني ↺" : "التالي →";
+      renderDots();
+    }
+
+    function unlockSite() {
+      const entered = passInput.value.trim();
+      if (entered === PASSCODE) {
+        errorMsg.textContent = "";
+        lockSection.style.display = "none";
+        letterSection.style.display = "block";
+        renderPage(0);
+
+        bgMusic.play().then(() => {
+          musicToggle.textContent = "⏸️ إيقاف الأغنية: كلمة";
+        }).catch(() => {
+          musicToggle.textContent = "▶️ تشغيل الأغنية: كلمة";
+        });
+      } else {
+        errorMsg.textContent = "الباسورد مش مظبوط يا بيبا، جربي تاني 💕";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlockSite);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockSite();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderPage(currentIndex);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < pages.length - 1) {
+        currentIndex++;
+        renderPage(currentIndex);
+      } else {
+        currentIndex = 0;
+        renderPage(currentIndex);
+      }
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicToggle.textContent = "⏸️ إيقاف الأغنية: كلمة";
+        }).catch(() => {
+          errorMsg.textContent = "تأكدي من وجود ملف kalema.mp3 في نفس الفولدر";
+        });
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = "▶️ تشغيل الأغنية: كلمة";
+      }
+    });
+
+    createHearts();
+  </script>
+</body>
+</html>
